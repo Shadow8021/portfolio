@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import Chatbot from "./components/chatbot/chatbot";
 import { siteUrl } from "./seo";
 
 const geistSans = Geist({
@@ -169,6 +170,7 @@ export default function RootLayout({
       >
         <Navbar />
         {children}
+        <Chatbot />
       </body>
     </html>
   );
