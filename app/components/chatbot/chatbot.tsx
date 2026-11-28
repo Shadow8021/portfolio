@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
+import { ArrowUp, MessageCircle, X } from "lucide-react";
 import Image from "next/image";
 const suggestions = [
   "Parle-moi de tes projets",
