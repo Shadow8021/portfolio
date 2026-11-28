@@ -14,7 +14,7 @@ export default function Chatbot() {
 
   return (
     <aside
-      className="fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))] "
+      className="hidden fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))] "
       aria-label="Assistant de présentation"
     >
       {isOpen && (
