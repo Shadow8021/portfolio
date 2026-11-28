@@ -14,7 +14,7 @@ export default function Chatbot() {
 
   return (
     <aside
-      className="fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))]"
+      className="fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))] "
       aria-label="Assistant de présentation"
     >
       {isOpen && (
@@ -106,7 +106,7 @@ export default function Chatbot() {
       )}
 
       <button
-        className={`relative grid size-11.5 place-items-center rounded-full border border-[color-mix(in_srgb,var(--coral)_75%,transparent)] bg-(--coral) text-(--button-text) shadow-[0_8px_28px_rgb(0_0_0/0.28)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.75 hover:bg-(--gold-soft) hover:shadow-[0_12px_34px_rgb(0_0_0/0.34)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--coral) motion-reduce:transition-none ${isOpen ? "border-(--line) bg-(--surface) text-(--paper) hover:bg-(--surface)" : ""}`}
+        className={`cursor-pointer relative grid size-11.5 place-items-center rounded-full border border-[color-mix(in_srgb,var(--coral)_75%,transparent)] bg-(--coral) text-(--button-text) shadow-[0_8px_28px_rgb(0_0_0/0.28)] transition-[transform,box-shadow,background-color] duration-200 hover:-translate-y-0.75 hover:bg-(--gold-soft) hover:shadow-[0_12px_34px_rgb(0_0_0/0.34)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--coral) motion-reduce:transition-none ${isOpen ? "border-(--line) bg-(--surface) text-(--paper) hover:bg-(--surface)" : ""}`}
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? "Fermer l’assistant" : "Ouvrir l’assistant"}
