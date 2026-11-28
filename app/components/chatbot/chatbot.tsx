@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowUp, MessageCircle, Sparkles, X } from "lucide-react";
-
+import Image from "next/image";
 const suggestions = [
   "Parle-moi de tes projets",
   "Quelles sont tes compétences ?",
@@ -19,32 +19,29 @@ export default function Chatbot() {
     >
       {isOpen && (
         <section
-          className="absolute bottom-19 right-0 flex w-[min(380px,calc(100vw-32px))] flex-col overflow-hidden rounded-[20px_20px_5px_20px] border border-(--line) bg-(--ink) shadow-[0_24px_80px_rgb(0_0_0/0.38)] max-[480px]:bottom-17.5"
+          className="mx-auto absolute bottom-14 right-1 md:right-0 flex w-[min(370px,calc(100vw-32px))] flex-col overflow-hidden rounded-[20px] border border-(--line) bg-(--ink) shadow-[0_24px_80px_rgb(0_0_0/0.38)] max-[480px]:bottom-17.5"
           aria-labelledby="chatbot-title"
         >
-          <header className="flex items-center gap-3.5 border-b border-(--line) bg-(--surface) px-4.5 py-4.75">
+          <header className="flex items-center gap-3.5 border-b border-(--line) bg-(--surface) px-3.5 py-2.75">
             <div
-              className="grid size-10.5 shrink-0 place-items-center rounded-[14px_14px_4px_14px] border border-[color-mix(in_srgb,var(--coral)_55%,transparent)] bg-[color-mix(in_srgb,var(--coral)_13%,var(--surface))] text-(--coral)"
+              className="grid size-10.5 shrink-0 place-items-center rounded-[30px] "
               aria-hidden="true"
             >
-              <Sparkles size={17} strokeWidth={1.8} />
+              <Image src={"/logo.png"} alt="logo" height={30} width={30} />
             </div>
             <div className="min-w-0 flex-1">
-              <span className="text-[0.57rem] font-bold tracking-[0.13em] text-(--coral)">
-                ASSISTANT PORTFOLIO
-              </span>
               <h2
                 className="my-1 text-base font-semibold tracking-[-0.035em]"
                 id="chatbot-title"
               >
-                Un mot sur Martial ?
+                Assistant IA — Martial
               </h2>
               <p className="m-0 flex items-center gap-1.5 text-[0.68rem] text-(--muted)">
                 <span
-                  className="size-1.75 rounded-full bg-(--coral)"
+                  className="size-1.75 rounded-full bg-green-500"
                   aria-hidden="true"
                 />
-                Assistant bientôt disponible
+                En ligne
               </p>
             </div>
             <button
@@ -59,11 +56,9 @@ export default function Chatbot() {
 
           <div className="px-4.5 pb-4 pt-4.75">
             <div className="w-[94%] rounded-[3px_15px_15px_15px] border border-(--line) bg-(--surface) px-3.5 pb-3 pt-3.25">
-              <span className="text-[0.57rem] font-bold tracking-[0.13em] text-(--coral)">
-                MARTIAL · PORTFOLIO
-              </span>
               <p className="my-2 text-[0.82rem] leading-[1.6]">
-                Bonjour ! Je suis développeur full-stack à Brazzaville. Que
+                Bonjour ! Je suis l&apos;assistant IA de Martial. Posez-moi vos
+                questions sur son profil, ses compétences ou ses services. Que
                 souhaitez-vous découvrir ?
               </p>
             </div>
@@ -96,8 +91,7 @@ export default function Chatbot() {
               className="min-w-0 flex-1 rounded-[3px_12px_12px_12px] border border-(--line) bg-(--surface) px-3.25 py-3 text-[0.76rem] text-(--paper) outline-none placeholder:text-(--muted)"
               id="chatbot-message"
               type="text"
-              placeholder="L’assistant sera bientôt disponible…"
-              disabled
+              placeholder="Posez votre question ..."
             />
             <button
               className="grid w-10.5 shrink-0 place-items-center rounded-[3px_12px_12px_12px] border-0 bg-(--coral) text-(--button-text) opacity-50"
