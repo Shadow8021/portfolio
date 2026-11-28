@@ -22,7 +22,10 @@ const serves = [
 ];
 export default function Services() {
   return (
-    <section className="services section-wrap" id="services">
+    <section
+      className="max-w-7xl bg-[#f1f1f11c] p-10 section-wrap"
+      id="services"
+    >
       <p className="section-label">04 / Ce que je fais</p>
       <div className="section-heading">
         <span>Une approche, plusieurs terrains de jeu</span>

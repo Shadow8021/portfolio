@@ -24,7 +24,7 @@ const technologies = [
 
 function TechnologyList({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <ul className="tech-marquee-list" aria-hidden={duplicate || undefined}>
+    <ul className="tech-marquee-list " aria-hidden={duplicate || undefined}>
       {technologies.map(({ name, Icon }) => (
         <li className="tech-marquee-item" key={name}>
           <Image

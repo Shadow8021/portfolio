@@ -38,7 +38,7 @@ const socials = [
 
 export function ContactCard(): ReactNode {
   return (
-    <section className=" my-12 w-full mx-auto max-w-full  px-3 md:px-6 sm:my-2 sm:px-10 ">
+    <section className=" my-12 w-full mx-auto max-w-7xl  px-3 md:px-6 sm:my-2 sm:px-10 ">
       <p className="section-label">05 / Contact</p>
       <FadeIn>
         <div className="contact-card-shell relative w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm">
