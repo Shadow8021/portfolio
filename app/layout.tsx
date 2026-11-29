@@ -99,7 +99,7 @@ const structuredData = {
       "@id": `${siteUrl.href}#person`,
       name: "Martial OYAGA",
       url: siteUrl.href,
-      image: new URL("/mart.jpg", siteUrl).href,
+      image: new URL("/logo.png", siteUrl).href,
       jobTitle: "Développeur full-stack",
       address: {
         "@type": "PostalAddress",
