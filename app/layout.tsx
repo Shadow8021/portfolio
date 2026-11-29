@@ -64,7 +64,7 @@ export const metadata: Metadata = {
       "Applications web et mobiles, API performantes et accompagnement technique par Martial OYAGA, développeur full-stack à Brazzaville.",
     images: [
       {
-        url: "/mart.jpg",
+        url: "/logo.png",
         width: 3144,
         height: 4192,
         alt: "Martial OYAGA, développeur full-stack à Brazzaville",
