@@ -76,7 +76,7 @@ export const metadata: Metadata = {
     title: "Développeur full-stack web & mobile | Martial OYAGA",
     description:
       "Découvrez le portfolio de Martial OYAGA, développeur full-stack à Brazzaville, Congo.",
-    images: ["/mart.jpg"],
+    images: ["/log.png"],
   },
   robots: {
     index: true,
