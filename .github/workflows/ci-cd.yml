@@ -1,0 +1,25 @@
+name: portfolio workflow
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: recuperation du code
+        uses: actions/checkout@v5
+
+      - name: telechargement de node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "26.15.0"
+
+      - name: installation de pnpm
+        uses: pnpm/setup@v3
+
+      - name: installation des packages
+        run: pnpm install
+
+      - name: lacement et build
+        run: pnpm build
