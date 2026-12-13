@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { ArrowUp, MessageCircle, X } from "lucide-react";
 import Image from "next/image";
 const suggestions = [
@@ -9,12 +9,87 @@ const suggestions = [
   "Comment te contacter ?",
 ];
 
+type ChatMessage = {
+  role: "user" | "assistant";
+  content: string;
+};
+
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, isLoading]);
+
+  const sendMessage = async (message: string): Promise<void> => {
+    const trimmedMessage = message.trim();
+    if (!trimmedMessage || isLoading) return;
+
+    const userMessage: ChatMessage = {
+      role: "user",
+      content: trimmedMessage,
+    };
+    const history = messages;
+
+    setMessages((current) => [...current, userMessage]);
+    setInput("");
+    setError("");
+    setIsLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: trimmedMessage, history }),
+      });
+      const payload: unknown = await response.json();
+
+      if (
+        !response.ok ||
+        typeof payload !== "object" ||
+        payload === null ||
+        !("message" in payload) ||
+        typeof payload.message !== "string"
+      ) {
+        const apiError =
+          typeof payload === "object" &&
+          payload !== null &&
+          "error" in payload &&
+          typeof payload.error === "string"
+            ? payload.error
+            : "Une erreur est survenue.";
+        throw new Error(apiError);
+      }
+
+      const assistantMessage = payload.message;
+      setMessages((current) => [
+        ...current,
+        { role: "assistant", content: assistantMessage },
+      ]);
+    } catch (requestError) {
+      setError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Impossible d’envoyer votre message.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>): void => {
+    event.preventDefault();
+    void sendMessage(input);
+  };
 
   return (
     <aside
-      className="hidden fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))] "
+      className=" fixed bottom-[max(24px,env(safe-area-inset-bottom))] right-[max(24px,env(safe-area-inset-right))] z-60 font-sans text-(--paper) max-[480px]:bottom-[max(16px,env(safe-area-inset-bottom))] max-[480px]:right-[max(16px,env(safe-area-inset-right))] "
       aria-label="Assistant de présentation"
     >
       {isOpen && (
@@ -54,7 +129,10 @@ export default function Chatbot() {
             </button>
           </header>
 
-          <div className="px-4.5 pb-4 pt-4.75">
+          <div
+            className="max-h-[min(430px,calc(100vh-230px))] overflow-y-auto px-4.5 pb-4 pt-4.75"
+            aria-live="polite"
+          >
             <div className="w-[94%] rounded-[3px_15px_15px_15px] border border-(--line) bg-(--surface) px-3.5 pb-3 pt-3.25">
               <p className="my-2 text-[0.82rem] leading-[1.6]">
                 Bonjour ! Je suis l&apos;assistant IA de Martial. Posez-moi vos
@@ -70,20 +148,49 @@ export default function Chatbot() {
                 Vous pourriez demander…
               </p>
               {suggestions.map((suggestion) => (
-                <span
-                  className="rounded-[2px_12px_12px_12px] border border-(--line) bg-transparent px-2.75 py-2 text-[0.7rem] text-(--paper)"
+                <button
+                  className="cursor-pointer rounded-[2px_12px_12px_12px] border border-(--line) bg-transparent px-2.75 py-2 text-left text-[0.7rem] text-(--paper) hover:border-(--coral)"
                   key={suggestion}
+                  type="button"
+                  onClick={() => void sendMessage(suggestion)}
+                  disabled={isLoading}
                 >
                   {suggestion}
                   <span className="ml-2.25 text-(--coral)" aria-hidden="true">
                     ↗
                   </span>
-                </span>
+                </button>
               ))}
             </div>
+            {messages.map((message, index) => (
+              <div
+                className={`mt-4 w-[94%] rounded-[3px_15px_15px_15px] border border-(--line) px-3.5 py-3 text-[0.82rem] leading-[1.6] ${
+                  message.role === "user"
+                    ? "ml-auto bg-(--coral) text-(--button-text)"
+                    : "bg-(--surface)"
+                }`}
+                key={`${message.role}-${index}`}
+              >
+                {message.content}
+              </div>
+            ))}
+            {isLoading && (
+              <p className="mt-4 text-[0.72rem] text-(--muted)">
+                L’assistant rédige une réponse…
+              </p>
+            )}
+            {error && (
+              <p className="mt-4 text-[0.72rem] text-red-400" role="alert">
+                {error}
+              </p>
+            )}
+            <div ref={messagesEndRef} />
           </div>
 
-          <div className="flex gap-2.25 px-4.5 pb-3.5">
+          <form
+            className="flex gap-2.25 px-4.5 pb-3.5"
+            onSubmit={handleSubmit}
+          >
             <label className="sr-only" htmlFor="chatbot-message">
               Votre message
             </label>
@@ -92,16 +199,20 @@ export default function Chatbot() {
               id="chatbot-message"
               type="text"
               placeholder="Posez votre question ..."
+              value={input}
+              onChange={(event) => setInput(event.target.value)}
+              maxLength={1000}
+              disabled={isLoading}
             />
             <button
-              className="grid w-10.5 shrink-0 place-items-center rounded-[3px_12px_12px_12px] border-0 bg-(--coral) text-(--button-text) opacity-50"
-              type="button"
-              aria-label="Envoi disponible prochainement"
-              disabled
+              className="grid w-10.5 shrink-0 place-items-center rounded-[3px_12px_12px_12px] border-0 bg-(--coral) text-(--button-text) disabled:cursor-not-allowed disabled:opacity-50"
+              type="submit"
+              aria-label="Envoyer le message"
+              disabled={isLoading || !input.trim()}
             >
               <ArrowUp size={17} />
             </button>
-          </div>
+          </form>
         </section>
       )}
 
