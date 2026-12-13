@@ -16,9 +16,9 @@ jobs:
           node-version: "26.15.0"
 
       - name: installation de pnpm
-        uses: pnpm/setup@v3
+        uses: pnpm/action-setup@v3
         with:
-          version: "12.29.0"
+          version: "10"
 
       - name: installation des packages
         run: pnpm install
